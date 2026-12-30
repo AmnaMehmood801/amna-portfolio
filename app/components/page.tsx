@@ -1,5 +1,6 @@
 import Button from "@/components/Button";
 import ProjectCard from "@/components/ProjectCard";
+import Tag from "@/components/Tag";
 
 export default function Components() {
   return (
@@ -8,6 +9,7 @@ export default function Components() {
       <Button variant="light">Get in touch</Button>
       <Button variant="accent">Accent button</Button>
       <ProjectCard title="Project name" tag="Website" />
+      <Tag>App</Tag>
     </main>
   );
 }

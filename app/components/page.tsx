@@ -8,7 +8,14 @@ export default function Components() {
       <Button>View projects</Button>
       <Button variant="light">Get in touch</Button>
       <Button variant="accent">Accent button</Button>
-      <ProjectCard title="Project name" tag="Website" />
+      <div className="w-96">
+        <ProjectCard
+          slug="vesper"
+          title="VESPER"
+          tags={["App", "Website"]}
+          description="Apna role, tools"
+        />
+      </div>
       <Tag>App</Tag>
     </main>
   );

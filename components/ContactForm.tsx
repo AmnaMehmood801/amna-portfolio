@@ -9,7 +9,8 @@ const services = [
 ];
 const contacts = ["Email", "WhatsApp", "LinkedIn", "GitHub"];
 
-export default function ContactForm() {
+// full = the extra fields used on the Contact page
+export default function ContactForm({ full = false }: { full?: boolean }) {
   return (
     <div className="grid gap-8 rounded-3xl bg-white p-4 md:grid-cols-[2fr_1fr]">
       <form className="grid gap-4 p-4 text-sm font-semibold sm:grid-cols-2">
@@ -26,7 +27,7 @@ export default function ContactForm() {
             className={field}
           />
         </label>
-        <label className="sm:col-span-2">
+        <label className={full ? "" : "sm:col-span-2"}>
           Service
           <select name="service" defaultValue="" className={field}>
             <option value="" disabled>
@@ -37,6 +38,12 @@ export default function ContactForm() {
             ))}
           </select>
         </label>
+        {full && (
+          <label>
+            Budget (optional)
+            <input name="budget" className={field} />
+          </label>
+        )}
         <label className="sm:col-span-2">
           Message
           <textarea
@@ -66,6 +73,7 @@ export default function ContactForm() {
             </li>
           ))}
         </ul>
+        {full && <p className="mt-6 text-sm">Reply time: [add yours here]</p>}
       </div>
     </div>
   );

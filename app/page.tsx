@@ -36,9 +36,9 @@ export default function Home() {
   return (
     <main>
       <section className="grid items-center gap-8 px-8 py-10 md:grid-cols-2 md:px-20">
-        <div>
+        <div className="motion-safe:animate-rise">
           <p>Amna Mehmood</p>
-          <h1 className="mt-3 text-5xl font-semibold">Web developer</h1>
+          <h1 className="mt-3 text-5xl font-semibold">Front-end developer</h1>
           <p className="mt-3 text-ink/60">
             I build clean, friendly websites and apps that are easy to use.
           </p>
@@ -116,8 +116,8 @@ export default function Home() {
         <div>
           <h2 className="text-3xl font-semibold">About me</h2>
           <p className="mt-3 text-ink/60">
-            Main web development seekh rahi hoon aur saaf, aasan websites banati
-            hoon.
+            I’m a BSCS student in my 3rd semester, following a product engineer
+            path with a focus on UI/UX and front-end development.
           </p>
           <div className="mt-6 flex gap-3">
             <Link
@@ -126,13 +126,6 @@ export default function Home() {
             >
               Let’s talk
             </Link>
-            <a
-              href="/cv.pdf"
-              download
-              className="rounded-lg border px-4 py-2 text-sm"
-            >
-              Download CV
-            </a>
           </div>
         </div>
       </section>

@@ -21,7 +21,10 @@ export default function ProjectCard({
   image?: string;
 }) {
   return (
-    <Link href={`/projects/${slug}`} className="group block w-full rounded-3xl bg-white p-3">
+    <Link
+      href={`/projects/${slug}`}
+      className="group block w-full rounded-3xl bg-white p-3 motion-safe:transition-transform motion-safe:hover:-translate-y-1"
+    >
       <div className="relative aspect-[4/3]">
         <div className="absolute inset-0 overflow-hidden rounded-3xl bg-soft">
           {image && (

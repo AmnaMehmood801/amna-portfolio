@@ -1,80 +1,113 @@
-const field =
-  "mt-2 w-full rounded-xl border border-ink/30 bg-white px-4 py-3 font-normal";
+"use client";
+
+import { site } from "@/data/site";
+
 const services = [
   "Brand design",
   "UI/UX design",
   "Web design",
   "Web development",
-  "Mobile app",
+  "Mobile app design",
 ];
-const contacts = ["Email", "WhatsApp", "LinkedIn", "GitHub"];
+// Opens the visitor's email app with the form already filled in
+function sendEmail(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const body = [...data].map(([key, value]) => `${key}: ${value}`).join("\n");
+  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Portfolio enquiry")}&body=${encodeURIComponent(body)}`;
+}
 
-// full = the extra fields used on the Contact page
+// full = also show the budget field (Contact page)
 export default function ContactForm({ full = false }: { full?: boolean }) {
   return (
-    <div className="grid gap-8 rounded-3xl bg-white p-4 md:grid-cols-[2fr_1fr]">
-      <form className="grid gap-4 p-4 text-sm font-semibold sm:grid-cols-2">
-        <label>
-          Name
-          <input name="name" placeholder="Your name" className={field} />
-        </label>
-        <label>
-          Email
-          <input
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            className={field}
-          />
-        </label>
-        <label className={full ? "" : "sm:col-span-2"}>
-          Service
-          <select name="service" defaultValue="" className={field}>
-            <option value="" disabled>
-              Choose a service
-            </option>
-            {services.map((service) => (
-              <option key={service}>{service}</option>
-            ))}
-          </select>
-        </label>
-        {full && (
+    <section className="contact">
+      <div>
+        <h2>Let’s work together</h2>
+        <p>Tell me about your project and I’ll get back to you.</p>
+        <form onSubmit={sendEmail}>
           <label>
-            Budget (optional)
-            <input name="budget" className={field} />
+            Name
+            <input name="name" required autoComplete="name" />
           </label>
-        )}
-        <label className="sm:col-span-2">
-          Message
-          <textarea
-            name="message"
-            rows={4}
-            placeholder="Tell me about your project"
-            className={field}
-          />
-        </label>
-        {/* type="button": sending is not connected yet */}
-        <button
-          type="button"
-          className="justify-self-start rounded-lg bg-accent px-5 py-3"
-        >
-          Send message
-        </button>
-      </form>
-
-      <div className="rounded-2xl bg-soft p-6">
-        <h3 className="text-xl font-semibold">Contact details</h3>
-        <p className="mt-2 text-sm">Choose whichever is easiest for you.</p>
-        <ul className="mt-5 space-y-4 text-sm font-semibold">
-          {contacts.map((contact) => (
-            <li key={contact} className="flex items-center gap-3">
-              <span className="h-9 w-9 rounded-full bg-white" />
-              {contact}
-            </li>
-          ))}
-        </ul>
-        {full && <p className="mt-6 text-sm">Reply time: [add yours here]</p>}
+          <label>
+            Email
+            <input type="email" name="email" required autoComplete="email" />
+          </label>
+          <label className={full ? "" : "full"}>
+            Service
+            <select name="service">
+              {services.map((service) => (
+                <option key={service}>{service}</option>
+              ))}
+            </select>
+          </label>
+          {full && (
+            <label>
+              Budget (optional)
+              <input name="budget" />
+            </label>
+          )}
+          <label className="full">
+            Message
+            <textarea name="message" rows={4} required />
+          </label>
+          <button className="btn dark" type="submit">
+            Send message
+          </button>
+          <span className="note full">
+            This opens your email app with the message ready to send.
+          </span>
+        </form>
       </div>
-    </div>
+      <div className="art" aria-hidden="true">
+        <div className="plane">
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5h16v12H9l-5 4z" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4" />
+            </svg>
+          </div>
+          <div className="tile main">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5h18v14H3zM3 7l9 7 9-7" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 3 3 11l7 3 3 7zM10 14l5-5" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12M10 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3c4 5 4 13 0 18M12 3c-4 5-4 13 0 18" />
+            </svg>
+          </div>
+          <div className="tile">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 20l4-1L20 7l-3-3L5 16z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

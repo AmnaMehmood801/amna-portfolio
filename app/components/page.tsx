@@ -10,10 +10,10 @@ export default function Components() {
       <Button variant="accent">Accent button</Button>
       <div className="w-96">
         <ProjectCard
-          slug="vesper"
-          title="VESPER"
-          tags={["App", "Website"]}
-          description="Apna role, tools"
+          slug="streamly"
+          title="Streamly"
+          tags={["Website"]}
+          description="Netflix-style landing page"
         />
       </div>
       <Tag>App</Tag>

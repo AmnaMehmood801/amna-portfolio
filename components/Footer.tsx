@@ -1,30 +1,105 @@
 import Link from "next/link";
+import { site } from "@/data/site";
+
+const social = [
+  {
+    label: "GitHub",
+    href: site.github,
+    icon: "fa-brands fa-github",
+    color: "#181717",
+  },
+  {
+    label: "LinkedIn",
+    href: site.linkedin,
+    icon: "fa-brands fa-linkedin",
+    color: "#0a66c2",
+  },
+  {
+    label: "WhatsApp",
+    href: site.whatsapp,
+    icon: "fa-brands fa-whatsapp",
+    color: "#25d366",
+  },
+  {
+    label: "Email",
+    href: `mailto:${site.email}`,
+    icon: "fa-solid fa-envelope",
+    color: "#ea4335",
+  },
+].filter((item) => item.href);
 
 export default function Footer() {
   return (
-    <footer className="flex flex-wrap justify-between gap-8 border-t border-soft bg-paper px-8 py-10 text-sm">
-      <div>
-        <p className="font-heading text-2xl text-accent">AM</p>
-        <p className="mt-2">© 2026 Amna Mehmood</p>
+    <>
+      <footer className="foot">
+        <div className="fgrid">
+          <div>
+            <Link className="logo" href="/">
+              AM
+            </Link>
+            <p className="mt-3">
+              I design and build clean, easy-to-use websites and interfaces.
+            </p>
+            <div className="social">
+              {social.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i
+                    className={item.icon}
+                    style={{ color: item.color }}
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li>
+                <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/projects">Projects</Link>
+              </li>
+              <li>
+                <Link href="/blog">Blog</Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4>Services</h4>
+            <ul>
+              <li>Brand design</li>
+              <li>UI/UX design</li>
+              <li>Web development</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <Link href="/contact">Send a message</Link>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="copy">
+          <span>© 2027 Amna Mehmood. All rights reserved.</span>
+          <a href="#">Back to top ↑</a>
+        </div>
+      </footer>
+      <div className="mark" aria-hidden="true">
+        Amna Mehmood
       </div>
-
-      <div className="flex flex-wrap gap-16">
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold">Explore</p>
-          <Link href="/projects">Projects</Link>
-          <Link href="/about">About</Link>
-        </div>
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold">Services</p>
-          <p>UI/UX</p>
-          <p>Web</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold">Contact</p>
-          <Link href="/contact">Email</Link>
-          <Link href="/contact">WhatsApp</Link>
-        </div>
-      </div>
-    </footer>
+    </>
   );
 }

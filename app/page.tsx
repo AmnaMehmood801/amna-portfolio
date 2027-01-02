@@ -1,139 +1,139 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import ProjectCard from "@/components/ProjectCard";
+import Services from "@/components/Services";
 import { projects } from "@/data/projects";
 
-const services = [
-  {
-    title: "Web development",
-    text: "HTML, CSS, JavaScript builds.",
-    icon: "m8 7-5 5 5 5m8-10 5 5-5 5M14 5l-4 14",
-  },
-  {
-    title: "Web design",
-    text: "Responsive site layouts.",
-    icon: "M3 5h18v14H3zM3 9h18",
-  },
-  {
-    title: "UI/UX design",
-    text: "Flows, wireframes and prototypes.",
-    icon: "m4 20 4-1L19 8l-3-3L5 16z",
-  },
-  {
-    title: "Brand design",
-    text: "Logos and identity systems.",
-    icon: "m12 3 3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z",
-  },
-  {
-    title: "Mobile app",
-    text: "App screens and interactions.",
-    icon: "M7 3h10v18H7zM11 18h2",
-  },
+const tools = [
+  { name: "Figma", icon: "figma" },
+  { name: "HTML5", icon: "html5" },
+  { name: "CSS3", icon: "css3" },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "React", icon: "react" },
+  { name: "Next.js", icon: "nextjs" },
+  { name: "Tailwind CSS", icon: "tailwindcss" },
+  { name: "Git", icon: "git" },
+  { name: "GitHub", icon: "github" },
+  { name: "Supabase", icon: "supabase" },
 ];
 
 export default function Home() {
   return (
-    <main>
-      <section className="grid items-center gap-8 px-8 py-10 md:grid-cols-2 md:px-20">
-        <div className="motion-safe:animate-rise">
-          <p>Amna Mehmood</p>
-          <h1 className="mt-3 text-5xl font-semibold">Front-end developer</h1>
-          <p className="mt-3 text-ink/60">
-            I build clean, friendly websites and apps that are easy to use.
+    <main className="d">
+      <section className="hero">
+        <div className="text motion-safe:animate-rise">
+          <h1>
+            Design Better <span>Faster Smarter</span>
+          </h1>
+          <p>
+            I’m Amna Mehmood. I design and build clean websites and interfaces
+            while training as a product engineer.
           </p>
-          <div className="mt-6 flex gap-3">
-            <Link
-              href="/projects"
-              className="rounded-lg bg-ink px-4 py-2 text-sm text-white"
-            >
+          <div className="actions">
+            <Link className="btn dark" href="/projects">
               View projects
             </Link>
-            <Link
-              href="/contact"
-              className="rounded-lg border px-4 py-2 text-sm"
-            >
+            <Link className="btn" href="/contact">
               Get in touch
             </Link>
           </div>
+          <div className="stats">
+            <div>
+              <b>3rd</b>
+              <small>BSCS semester</small>
+            </div>
+            <div>
+              <b>{projects.length}</b>
+              <small>Projects to explore</small>
+            </div>
+          </div>
         </div>
-        <Image
-          src="/amna.png"
-          alt="Amna Mehmood"
-          width={500}
-          height={500}
-          preload
-          className="aspect-square w-full max-w-md justify-self-end rounded-3xl object-cover"
-        />
-      </section>
+        <img className="photo" src="/amna.png" alt="Amna Mehmood" />
 
-      <section className="px-8 py-16 md:px-20">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-semibold">Recent projects</h2>
-          <Link href="/projects" className="text-sm text-accent underline">
-            View all
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} {...project} />
-          ))}
-        </div>
+        <Link className="card" href="/contact">
+          <span>
+            <strong>Available for projects</strong>
+            <small>Share a few details, and I’ll get back to you.</small>
+          </span>
+          <span className="arrow">↗</span>
+        </Link>
       </section>
-
-      <section className="bg-white px-8 py-16 md:px-20">
-        <h2 className="text-3xl font-semibold">Services</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {services.map((service) => (
-            <div key={service.title} className="rounded-2xl bg-paper p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-soft text-accent">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                >
-                  <path d={service.icon} />
-                </svg>
-              </div>
-              <h3 className="mt-4 font-semibold">{service.title}</h3>
-              <p className="mt-2 text-sm text-ink/60">{service.text}</p>
+      <div className="marquee">
+        <div className="track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="set" aria-hidden={copy === 1}>
+              {tools.map((tool) => (
+                <span key={tool.name}>
+                  <img
+                    src={`https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/${tool.icon}/${tool.icon}-original.svg`}
+                    alt=""
+                  />
+                  {tool.name}
+                </span>
+              ))}
             </div>
           ))}
         </div>
+      </div>
+      <section className="projects">
+        <div className="head">
+          <h2>Recent projects</h2>
+          <Link href="/projects">View all →</Link>
+        </div>
+        <div className="pgrid">
+          {projects.map((project) => (
+            <article key={project.slug}>
+              <div
+                className="shot"
+                style={
+                  project.image
+                    ? { backgroundImage: `url(${project.image})` }
+                    : undefined
+                }
+              >
+                <div className="tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <div className="go">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    aria-label={`Open ${project.title}`}
+                  >
+                    →
+                  </Link>
+                </div>
+              </div>
+              <h3>{project.title}</h3>
+            </article>
+          ))}
+        </div>
       </section>
+      <Services />
 
-      <section className="grid items-center gap-8 px-8 py-16 md:grid-cols-2 md:px-20">
-        <Image
-          src="/amna.png"
-          alt="Amna Mehmood"
-          width={600}
-          height={450}
-          className="aspect-[4/3] w-full rounded-3xl object-cover"
-        />
+      <section className="about">
+        <div className="pic">
+          <img src="/amna.png" alt="Amna Mehmood" />
+          <div className="badge">A</div>
+        </div>
         <div>
-          <h2 className="text-3xl font-semibold">About me</h2>
-          <p className="mt-3 text-ink/60">
-            I’m a BSCS student in my 3rd semester, following a product engineer
-            path with a focus on UI/UX and front-end development.
+          <span className="tag">About me</span>
+          <h2>
+            I’m not just <span>another designer</span>
+          </h2>
+          <p>
+            Hi, I’m Amna Mehmood. I turn ideas into clean, easy-to-use designs
+            and build them on the front end.
           </p>
-          <div className="mt-6 flex gap-3">
-            <Link
-              href="/contact"
-              className="rounded-lg bg-ink px-4 py-2 text-sm text-white"
-            >
-              Let’s talk
-            </Link>
-          </div>
+          <Link className="btn dark" href="/contact">
+            Let’s talk
+          </Link>
         </div>
       </section>
 
-      <section className="px-8 pb-16 md:px-20">
-        <h2 className="mb-6 text-3xl font-semibold">Let’s work together</h2>
-        <ContactForm />
-      </section>
+      <ContactForm />
     </main>
   );
 }

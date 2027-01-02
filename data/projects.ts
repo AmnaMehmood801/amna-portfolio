@@ -38,4 +38,15 @@ export const projects: Project[] = [
     role: "I built this project as part of my bootcamp.",
     about: "My full-stack project from the bootcamp.",
   },
+  {
+    slug: "portfolio",
+    title: "My Portfolio",
+    tags: ["Website"],
+    description: "Personal portfolio website",
+    summary: "My personal portfolio, built with Next.js and Tailwind CSS.",
+    tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+    codeUrl: "https://github.com/AmnaMehmood801/amna-portfolio",
+    role: "I designed it and built it with help from AI.",
+    about: "A website that introduces me and shows my projects.",
+  },
 ];

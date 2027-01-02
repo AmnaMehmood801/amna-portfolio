@@ -747,3 +747,135 @@
     transition: none !important;
   }
 }
+body {
+  overflow-x: clip;
+}
+
+.topnav {
+  top: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: calc(100% - 2 * clamp(16px, 7vw, 110px));
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px #0000001a;
+}
+.topnav .logo {
+  justify-self: start;
+  padding-left: 12px;
+  font-size: 26px;
+}
+.topnav .btn {
+  justify-self: end;
+  padding: 10px 20px;
+  border-radius: 999px;
+}
+.topnav .links {
+  justify-self: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.topnav .links a {
+  padding: 10px 14px;
+}
+.topnav .links a.on::after {
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .topnav {
+    grid-template-columns: 1fr auto;
+    width: calc(100% - 24px);
+    border-radius: 24px;
+    gap: 4px;
+  }
+  .topnav .btn {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .topnav .links {
+    grid-column: 1/-1;
+    max-width: 100%;
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  margin-top: 32px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 30s linear infinite;
+}
+.set {
+  display: flex;
+  gap: 56px;
+  padding-right: 56px;
+}
+.set span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.set i {
+  font-size: 30px;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+.topnav {
+  position: static;
+}
+.marquee,
+.projects,
+.services,
+.about,
+.contact {
+  margin-top: 110px;
+}
+.projects,
+.services {
+  padding-top: 0;
+}
+.set img {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 780px) {
+  .marquee,
+  .projects,
+  .services,
+  .about,
+  .contact {
+    margin-top: 64px;
+  }
+}

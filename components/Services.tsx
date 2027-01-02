@@ -36,6 +36,15 @@ export default function Services() {
           <button
             key={service.name}
             type="button"
+            style={
+              i === open
+                ? {
+                    backgroundImage: `linear-gradient(to top, #222 15%, #22222255), url(/services/${i + 1}.png)`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }
+                : undefined
+            }
             className={i === open ? "svc on" : "svc"}
             aria-expanded={i === open}
             onClick={() => setOpen(i)}
